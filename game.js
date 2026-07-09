@@ -2,61 +2,133 @@ const creatures = [
   {
     id: "clownfish", name: "小丑鱼", rarity: "常见", reward: 10, color: "#ff784e",
     fact: "小丑鱼会和海葵住在一起，互相保护对方。",
+    scientific: "Amphiprion ocellaris",
+    category: "辐鳍鱼纲",
+    family: "雀鲷科 · 双锯鱼属",
+    habitat: "印度—西太平洋的浅海珊瑚礁和海葵附近",
+    diet: "浮游动物、小型无脊椎动物和藻类",
+    talent: "身体表面的特殊黏液，能帮助它安全穿梭在海葵触手间。",
     shape: "fish", accent: "#fff2d2"
   },
   {
-    id: "puffer", name: "河豚", rarity: "常见", reward: 10, color: "#f3c94f",
+    id: "puffer", name: "白点叉鼻鲀", rarity: "常见", reward: 10, color: "#f3c94f",
     fact: "紧张的时候，它会把自己鼓成一颗圆圆的气球！",
+    scientific: "Arothron meleagris",
+    category: "辐鳍鱼纲",
+    family: "鲀科 · 叉鼻鲀属",
+    habitat: "印度—太平洋热带海域的珊瑚礁",
+    diet: "珊瑚、海绵、藻类和有硬壳的小动物",
+    talent: "遇到危险会吞入海水让身体膨胀，增大体型吓退捕食者。",
     shape: "round", accent: "#7a6840"
   },
   {
-    id: "squid", name: "小鱿鱼", rarity: "常见", reward: 10, color: "#e88fb5",
+    id: "squid", name: "加勒比礁鱿", rarity: "常见", reward: 10, color: "#e88fb5",
     fact: "鱿鱼有三颗心脏，还是游泳和喷墨的小高手。",
+    scientific: "Sepioteuthis sepioidea",
+    category: "头足纲",
+    family: "枪乌贼科 · Sepioteuthis 属",
+    habitat: "加勒比海的清澈浅水、海草床和珊瑚礁",
+    diet: "小鱼、虾和其他小型甲壳动物",
+    talent: "能瞬间改变皮肤颜色，用花纹交流、伪装或迷惑对手。",
     shape: "squid", accent: "#fff0f7"
   },
   {
     id: "crab", name: "招潮蟹", rarity: "常见", reward: 10, color: "#ef7252",
     fact: "它的大钳子会像小旗子一样挥舞，跟伙伴打招呼。",
+    scientific: "Uca / Minuca spp.",
+    category: "软甲纲",
+    family: "沙蟹科 · 招潮蟹类",
+    habitat: "海边潮间带的泥滩、沙滩和红树林",
+    diet: "泥沙中的藻类、微生物和有机碎屑",
+    talent: "雄蟹用占身体很大比例的巨螯求偶、发信号和保护洞穴。",
     shape: "crab", accent: "#ffd0a8"
   },
   {
     id: "seahorse", name: "海马", rarity: "少见", reward: 20, color: "#ffb83e",
     fact: "海马爸爸会用育儿袋照顾还没出生的小宝宝。",
+    scientific: "Hippocampus spp.",
+    category: "辐鳍鱼纲",
+    family: "海龙科 · 海马属",
+    habitat: "温暖浅海的海草床、红树林和珊瑚礁",
+    diet: "小虾、桡足类和其他微小浮游动物",
+    talent: "卷曲的尾巴可以牢牢勾住海草；雄海马会用育儿袋孵育幼体。",
     shape: "seahorse", accent: "#fff0a5"
   },
   {
     id: "jelly", name: "月亮水母", rarity: "少见", reward: 20, color: "#ac9ce8",
     fact: "它没有骨头，也没有心脏，身体大部分都是水。",
+    scientific: "Aurelia spp.",
+    category: "钵水母纲",
+    family: "Ulmaridae 科 · 海月水母属",
+    habitat: "世界多地的沿海和近岸开阔水域",
+    diet: "浮游动物、鱼卵和微小生物",
+    talent: "透明伞盖下常能看见四个马蹄形结构，靠收缩伞盖缓慢前进。",
     shape: "jelly", accent: "#e9e2ff"
   },
   {
     id: "turtle", name: "绿海龟", rarity: "少见", reward: 20, color: "#5fc487",
     fact: "海龟能记住出生的沙滩，长大后再游回那里。",
+    scientific: "Chelonia mydas",
+    category: "爬行纲",
+    family: "海龟科 · 绿海龟属",
+    habitat: "热带和亚热带海洋、海草床与沙质产卵海滩",
+    diet: "成年后主要吃海草和藻类",
+    talent: "能借助地球磁场进行长距离导航，并回到出生地附近产卵。",
     shape: "turtle", accent: "#c7e571"
   },
   {
     id: "lionfish", name: "狮子鱼", rarity: "少见", reward: 20, color: "#ef7c59",
     fact: "漂亮的长鳍像一把扇子，但远远观察才安全哦。",
+    scientific: "Pterois volitans",
+    category: "辐鳍鱼纲",
+    family: "鲉科 · 蓑鲉属",
+    habitat: "印度—太平洋温暖海域的珊瑚礁和岩礁",
+    diet: "小鱼、虾和螃蟹等甲壳动物",
+    talent: "扇形胸鳍能围堵猎物，背鳍棘带有毒液，只可远观。",
     shape: "spiky", accent: "#fff0cf"
   },
   {
     id: "octopus", name: "椰子章鱼", rarity: "稀有", reward: 35, color: "#b47bd1",
     fact: "聪明的它会把椰子壳当作随身携带的小房子。",
+    scientific: "Amphioctopus marginatus",
+    category: "头足纲",
+    family: "章鱼科 · 叉手蛸属",
+    habitat: "西太平洋热带浅海的沙地和泥质海底",
+    diet: "虾、蟹、贝类和其他小型底栖动物",
+    talent: "会搬运椰子壳和贝壳当作移动庇护所，是会使用工具的动物。",
     shape: "octopus", accent: "#eed5fa"
   },
   {
-    id: "manta", name: "魔鬼鱼", rarity: "稀有", reward: 35, color: "#3a819f",
+    id: "manta", name: "巨型蝠鲼", rarity: "稀有", reward: 35, color: "#3a819f",
     fact: "它像一张会飞的海洋毯子，展开双鳍滑过海水。",
+    scientific: "Mobula birostris",
+    category: "软骨鱼纲",
+    family: "蝠鲼科 · 蝠鲼属",
+    habitat: "热带和温带外海、海岛及食物丰富的沿岸水域",
+    diet: "浮游生物、磷虾和小型甲壳动物",
+    talent: "用头部两侧的头鳍把食物导入口中；腹部斑点就像独一无二的身份证。",
     shape: "manta", accent: "#b6e8e4"
   },
   {
     id: "narwhal", name: "独角鲸", rarity: "稀有", reward: 35, color: "#78c9de",
     fact: "头上的“角”其实是一颗长长的牙齿。",
+    scientific: "Monodon monoceros",
+    category: "哺乳纲",
+    family: "一角鲸科 · 一角鲸属",
+    habitat: "北极海洋、浮冰边缘和寒冷深水",
+    diet: "北极鳕、格陵兰比目鱼、鱿鱼和虾",
+    talent: "雄鲸左侧牙齿可长成螺旋长牙；它还能深潜寻找海底猎物。",
     shape: "narwhal", accent: "#fff8df"
   },
   {
     id: "whaleshark", name: "鲸鲨", rarity: "传说", reward: 60, color: "#347fa0",
     fact: "它是世界上最大的鱼，却爱吃小小的浮游生物。",
+    scientific: "Rhincodon typus",
+    category: "软骨鱼纲",
+    family: "鲸鲨科 · 鲸鲨属",
+    habitat: "全球热带和暖温带的沿岸及开阔海域",
+    diet: "浮游生物、小鱼、鱼卵和鱿鱼",
+    talent: "张开宽大的嘴过滤海水取食；每条鲸鲨的白色斑点都不相同。",
     shape: "whale", accent: "#d6f0dc"
   }
 ];
@@ -302,6 +374,12 @@ function showCatch(creature, isNew, reward) {
   $("#creatureStage").innerHTML = creatureArt(creature);
   $("#catchName").textContent = creature.name;
   $("#catchFact").textContent = creature.fact;
+  $("#catchScientific").textContent = creature.scientific;
+  $("#catchCategory").textContent = creature.category;
+  $("#catchFamily").textContent = creature.family;
+  $("#catchHabitat").textContent = creature.habitat;
+  $("#catchDiet").textContent = creature.diet;
+  $("#catchTalent").textContent = creature.talent;
   $("#catchReward").textContent = `★ +${reward}`;
   $("#newLabel").textContent = isNew ? "新朋友！" : "又见面啦";
   const rarity = $("#catchRarity");
