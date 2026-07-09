@@ -174,6 +174,18 @@ const state = {
   current: null
 };
 
+const audioSystem = {
+  ctx: null,
+  musicGain: null,
+  timer: null,
+  starting: false,
+  nextTime: 0,
+  step: 0
+};
+
+const melody = [72, 76, 79, 81, 79, 76, 74, 76, 72, 74, 76, 79, 76, 74, 72, null];
+const bassLine = [48, 45, 50, 47];
+
 const $ = (selector) => document.querySelector(selector);
 const gameCard = $("#gameCard");
 const castButton = $("#castButton");
@@ -224,7 +236,9 @@ function updateHud() {
   $("#dailyCount").textContent = progress;
   $("#dailyProgress").style.width = `${progress / 3 * 100}%`;
   $("#soundButton").classList.toggle("muted", !state.sound);
-  $("#soundButton").setAttribute("aria-label", state.sound ? "关闭声音" : "打开声音");
+  $("#soundButton").setAttribute("aria-label", state.sound ? "关闭背景音乐和音效" : "打开背景音乐和音效");
+  $("#soundButton").setAttribute("aria-pressed", String(state.sound));
+  $("#soundButton").title = state.sound ? "背景音乐与音效：开" : "背景音乐与音效：关";
 }
 
 function makeBubbles() {
@@ -257,11 +271,118 @@ function makeMarineLife() {
   }).join("");
 }
 
+function getAudioContext() {
+  if (audioSystem.ctx) return audioSystem.ctx;
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return null;
+    const ctx = new AudioContext();
+    const musicGain = ctx.createGain();
+    musicGain.gain.value = .0001;
+    musicGain.connect(ctx.destination);
+    audioSystem.ctx = ctx;
+    audioSystem.musicGain = musicGain;
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+function midiToFrequency(note) {
+  return 440 * Math.pow(2, (note - 69) / 12);
+}
+
+function playMusicNote(note, at, duration, volume, type = "triangle") {
+  const ctx = audioSystem.ctx;
+  if (!ctx || !audioSystem.musicGain || note == null) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(midiToFrequency(note), at);
+  gain.gain.setValueAtTime(.0001, at);
+  gain.gain.exponentialRampToValueAtTime(volume, at + .025);
+  gain.gain.exponentialRampToValueAtTime(.0001, at + duration);
+  osc.connect(gain).connect(audioSystem.musicGain);
+  osc.start(at);
+  osc.stop(at + duration + .03);
+}
+
+function scheduleMusic() {
+  const ctx = audioSystem.ctx;
+  if (!ctx || !state.sound) return;
+  const stepDuration = .31;
+
+  while (audioSystem.nextTime < ctx.currentTime + .9) {
+    const index = audioSystem.step % melody.length;
+    playMusicNote(melody[index], audioSystem.nextTime, .27, .035, "triangle");
+
+    if (index % 4 === 0) {
+      const bass = bassLine[Math.floor(index / 4) % bassLine.length];
+      playMusicNote(bass, audioSystem.nextTime, .65, .024, "sine");
+    }
+    if (index === 6 || index === 14) {
+      playMusicNote(84, audioSystem.nextTime + .04, .42, .013, "sine");
+    }
+
+    audioSystem.nextTime += stepDuration;
+    audioSystem.step += 1;
+  }
+  audioSystem.timer = setTimeout(scheduleMusic, 350);
+}
+
+function startMusic() {
+  if (!state.sound || audioSystem.timer || audioSystem.starting) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  audioSystem.starting = true;
+
+  const begin = () => {
+    if (!state.sound) {
+      audioSystem.starting = false;
+      return;
+    }
+    audioSystem.musicGain.gain.cancelScheduledValues(ctx.currentTime);
+    audioSystem.musicGain.gain.setValueAtTime(
+      Math.max(audioSystem.musicGain.gain.value, .0001),
+      ctx.currentTime
+    );
+    audioSystem.musicGain.gain.exponentialRampToValueAtTime(.75, ctx.currentTime + .8);
+    audioSystem.nextTime = ctx.currentTime + .08;
+    audioSystem.starting = false;
+    document.body.classList.add("music-playing");
+    scheduleMusic();
+  };
+
+  if (ctx.state === "suspended") {
+    ctx.resume().then(begin).catch(() => {
+      audioSystem.starting = false;
+    });
+  } else {
+    begin();
+  }
+}
+
+function stopMusic() {
+  clearTimeout(audioSystem.timer);
+  audioSystem.timer = null;
+  audioSystem.starting = false;
+  document.body.classList.remove("music-playing");
+  if (!audioSystem.ctx || !audioSystem.musicGain) return;
+  const now = audioSystem.ctx.currentTime;
+  audioSystem.musicGain.gain.cancelScheduledValues(now);
+  audioSystem.musicGain.gain.setValueAtTime(
+    Math.max(audioSystem.musicGain.gain.value, .0001),
+    now
+  );
+  audioSystem.musicGain.gain.exponentialRampToValueAtTime(.0001, now + .35);
+}
+
 function tone(frequency, duration = .12, type = "sine") {
   if (!state.sound) return;
   try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const ctx = tone.ctx || (tone.ctx = new AudioContext());
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type;
@@ -276,6 +397,7 @@ function tone(frequency, duration = .12, type = "sine") {
 
 function setPhase(phase) {
   state.phase = phase;
+  gameCard.dataset.phase = phase;
   gameCard.classList.remove("casting", "biting", "caught");
   castButton.classList.remove("bite");
 
@@ -314,6 +436,7 @@ function setPhase(phase) {
 
 function cast() {
   if (state.phase !== "ready") return;
+  startMusic();
   tone(320, .16, "triangle");
   setPhase("waiting");
   const wait = 1300 + Math.random() * 1700;
@@ -367,6 +490,14 @@ function reel() {
   }
   saveGame();
   updateHud();
+  $("#scorePill").classList.remove("score-bump");
+  void $("#scorePill").offsetWidth;
+  $("#scorePill").classList.add("score-bump");
+  if (isNew) {
+    $("#collectionButton").classList.remove("collection-bump");
+    void $("#collectionButton").offsetWidth;
+    $("#collectionButton").classList.add("collection-bump");
+  }
   setTimeout(() => showCatch(creature, isNew, reward), 650);
 }
 
@@ -439,14 +570,22 @@ $("#soundButton").addEventListener("click", () => {
   state.sound = !state.sound;
   saveGame();
   updateHud();
-  if (state.sound) tone(600);
+  if (state.sound) {
+    startMusic();
+    tone(600);
+  } else {
+    stopMusic();
+  }
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || catchModal.classList.contains("open") || collectionModal.classList.contains("open")) return;
   event.preventDefault();
+  startMusic();
   state.phase === "bite" ? reel() : cast();
 });
+
+document.addEventListener("pointerdown", () => startMusic(), { once: true });
 
 [catchModal, collectionModal].forEach(modal => modal.addEventListener("click", event => {
   if (event.target !== modal) return;
