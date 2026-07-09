@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#74d8e8" />
+    <meta
+      name="description"
+      content="泡泡湾钓鱼日记——为孩子设计的轻松海洋生物收集游戏"
+    />
+    <title>泡泡湾钓鱼日记</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="泡泡湾钓鱼日记">
+          <span class="brand-stamp">泡泡湾</span>
+          <span class="brand-sub">钓鱼日记</span>
+        </div>
+
+        <div class="hud">
+          <div class="hud-pill">
+            <span class="hud-icon star-icon" aria-hidden="true">★</span>
+            <span id="starCount">0</span>
+          </div>
+          <button class="hud-pill collection-button" id="collectionButton" type="button">
+            <span class="hud-icon" aria-hidden="true">🐚</span>
+            图鉴 <span id="collectionCount">0/12</span>
+          </button>
+          <button class="round-button" id="soundButton" type="button" aria-label="关闭声音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9v6h4l5 4V5L9 9H5Z" />
+              <path class="sound-wave" d="M17 8.5c1.6 2 1.6 5 0 7M19.5 6c3 3.5 3 8.5 0 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-copy" aria-labelledby="gameTitle">
+        <p class="eyebrow"><span></span> 今日海况：好奇心满满</p>
+        <h1 id="gameTitle">今天，会遇见<br /><em>哪位海底朋友？</em></h1>
+      </section>
+
+      <section class="game-card" id="gameCard">
+        <div class="sky">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cloud cloud-one" aria-hidden="true"></div>
+          <div class="cloud cloud-two" aria-hidden="true"></div>
+          <div class="distant-island" aria-hidden="true">
+            <span class="palm"></span>
+          </div>
+          <div class="seagulls" aria-hidden="true">⌁　⌁</div>
+        </div>
+
+        <div class="boat-wrap" id="boat">
+          <div class="kid">
+            <div class="hat"></div>
+            <div class="head"><span class="ear"></span><span class="hair"></span></div>
+            <div class="body"></div>
+            <div class="arm"></div>
+          </div>
+          <div class="rod">
+            <span class="rod-stick"></span>
+            <span class="rod-line" id="rodLine"><i class="hook"></i></span>
+          </div>
+          <div class="boat">
+            <span class="boat-name">泡 泡 号</span>
+            <span class="boat-rim"></span>
+          </div>
+        </div>
+
+        <div class="ocean">
+          <div class="wave wave-back"></div>
+          <div class="water-light light-one"></div>
+          <div class="water-light light-two"></div>
+          <div class="depth-badge" aria-hidden="true">
+            <span>海面</span>
+            <i></i>
+            <span>珊瑚区</span>
+          </div>
+          <div class="marine-life" id="marineLife" aria-label="水下生活着十二种海洋生物"></div>
+          <div class="seafloor" aria-hidden="true">
+            <i class="coral coral-one"></i>
+            <i class="coral coral-two"></i>
+            <i class="shell"></i>
+          </div>
+          <div class="seaweed weed-one"></div>
+          <div class="seaweed weed-two"></div>
+          <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+          <div class="wave wave-front"></div>
+        </div>
+
+        <div class="status-card" aria-live="polite">
+          <span class="status-icon" id="statusIcon">⌁</span>
+          <div>
+            <small id="statusLabel">准备好了吗？</small>
+            <strong id="statusText">点击按钮，抛出鱼钩！</strong>
+          </div>
+        </div>
+
+        <button class="cast-button" id="castButton" type="button">
+          <span class="button-shine"></span>
+          <span class="cast-icon" aria-hidden="true">
+            <svg viewBox="0 0 46 46">
+              <path d="M11 33c10-1 13-12 17-22" />
+              <path d="M27 11c3-3 7-2 8 1" />
+              <path d="M10 34c2-4 4-5 7-5" />
+              <circle cx="33" cy="14" r="3" />
+              <path d="M34 17v10c0 6-7 7-9 3" />
+            </svg>
+          </span>
+          <span>
+            <small id="buttonHint">准备出发</small>
+            <strong id="buttonText">甩下鱼竿</strong>
+          </span>
+        </button>
+
+        <div class="tip-ribbon">
+          <span>小贴士</span>
+          海面冒出“！”时，快快收杆
+        </div>
+
+        <div class="bite-sign" id="biteSign" aria-hidden="true">!</div>
+      </section>
+
+      <aside class="daily-card">
+        <div class="daily-title">
+          <span class="mini-calendar">今<br />日</span>
+          <div>
+            <small>小小挑战</small>
+            <strong>钓到 3 位新朋友</strong>
+          </div>
+        </div>
+        <div class="progress-track">
+          <span id="dailyProgress"></span>
+        </div>
+        <p><span id="dailyCount">0</span>/3　完成后奖励 <b>★ 30</b></p>
+      </aside>
+
+      <footer>
+        <p>按下 <kbd>空格键</kbd> 也可以甩竿</p>
+        <p>保护海洋 · 认识每一种生命</p>
+      </footer>
+    </main>
+
+    <div class="modal-layer" id="catchModal" aria-hidden="true">
+      <div class="catch-burst"></div>
+      <article class="catch-card" role="dialog" aria-modal="true" aria-labelledby="catchName">
+        <button class="modal-close" id="catchClose" type="button" aria-label="关闭">×</button>
+        <div class="new-label" id="newLabel">新朋友！</div>
+        <div class="creature-stage" id="creatureStage"></div>
+        <div class="rarity" id="catchRarity"></div>
+        <h2 id="catchName">小丑鱼</h2>
+        <p id="catchFact"></p>
+        <div class="reward-row">
+          <span>收入图鉴</span>
+          <strong id="catchReward">★ +10</strong>
+        </div>
+        <button class="again-button" id="againButton" type="button">继续探索</button>
+      </article>
+    </div>
+
+    <div class="modal-layer collection-layer" id="collectionModal" aria-hidden="true">
+      <section class="collection-panel" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+        <div class="collection-head">
+          <div>
+            <p>泡泡湾观察手册</p>
+            <h2 id="collectionTitle">我的海洋图鉴</h2>
+          </div>
+          <button class="modal-close" id="collectionClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+        <p class="collection-note">每一次相遇，都是认识海洋的一小步。</p>
+      </section>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
